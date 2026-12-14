@@ -5,7 +5,7 @@ HTML, CSS, JavaScript만으로 만든 반응형 포트폴리오 웹사이트입�
 
 ## 배포 주소
 
-https://Yooch2.github.io/m1-1-portfolio/
+https://yooch2.github.io/m1-1-portfolio/
 
 ## 사용 기술
 
