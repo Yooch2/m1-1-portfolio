@@ -204,3 +204,134 @@ section { scroll-margin-top: 64px; }
   transform: translateY(-3px);
   box-shadow: var(--shadow);
 }
+
+/* ========== 6. Projects (Grid) ========== */
+.project-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--space-l);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  padding: var(--space-l);
+  background-color: var(--color-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.card h3 { font-size: 18px; word-break: break-all; }
+.card p { color: var(--color-sub); font-size: 15px; }
+.card-meta { display: flex; align-items: center; gap: var(--space-m); }
+.card-lang { font-size: 14px; color: var(--color-primary); }
+.card-stars { font-size: 14px; color: var(--color-sub); }
+.card a { margin-top: auto; color: var(--color-primary); }
+.card a:hover { text-decoration: underline; }
+
+/* 로딩·에러·빈 상태 안내 문구 */
+.status {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-m);
+  padding: var(--space-xl) 0;
+  color: var(--color-sub);
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid var(--color-card);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ========== 7. Contact 폼 ========== */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+  max-width: 600px;
+}
+
+.form-group { display: flex; flex-direction: column; gap: 4px; }
+
+.contact-form .btn { align-self: flex-start; }
+
+input,
+textarea {
+  padding: 12px;
+  font: inherit;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-sub);
+  border-radius: 8px;
+  transition: border-color 0.2s;
+}
+
+input:focus,
+textarea:focus { outline: none; border-color: var(--color-primary); }
+
+textarea { min-height: 150px; resize: vertical; }
+
+.form-group.invalid input,
+.form-group.invalid textarea { border-color: var(--color-error); }
+
+.error-message { min-height: 20px; font-size: 14px; color: var(--color-error); }
+.success-message { font-weight: 700; color: var(--color-success); }
+
+/* ========== 8. Footer & 맨 위로 버튼 ========== */
+.footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-s);
+  padding: var(--space-l) var(--space-m);
+  border-top: 1px solid var(--color-card);
+  color: var(--color-sub);
+}
+
+.social-links { display: flex; gap: var(--space-m); }
+.social-links a:hover { color: var(--color-primary); }
+
+.scroll-top {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  color: #ffffff;
+  font-size: 20px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s, transform 0.2s;
+  z-index: 100;
+}
+
+.scroll-top.show { opacity: 1; visibility: visible; }
+.scroll-top:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+
+/* ========== 9. 스크롤 애니메이션 ========== */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.6s, transform 0.6s;
+}
+
+.reveal.show { opacity: 1; transform: translateY(0); }
