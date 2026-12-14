@@ -47,3 +47,19 @@ window.addEventListener('scroll', () => {
 scrollTopBtn.addEventListener('click', () => {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 });
+
+// ========== 4. 다크 모드 ==========
+let theme = localStorage.getItem('theme') || 'light'; // 상태
+
+const renderTheme = () => {
+  root.dataset.theme = theme; // <html data-theme="dark">
+  themeToggle.textContent = theme === 'dark' ? '라이트 모드' : '다크 모드';
+};
+
+renderTheme(); // 처음 열었을 때 저장된 테마로 그리기
+
+themeToggle.addEventListener('click', () => {
+  theme = theme === 'dark' ? 'light' : 'dark'; // (1) 상태 바꾸기
+  localStorage.setItem('theme', theme);        // (2) 저장하기
+  renderTheme();                               // (3) 화면 다시 그리기
+});
