@@ -9,6 +9,7 @@ const revealSections = document.querySelectorAll('.reveal');
 const form = document.querySelector('.contact-form');
 const successMessage = document.querySelector('.success-message');
 const projectList = document.querySelector('.project-list');
+const heroIntro = document.querySelector('.hero-intro');
 
 // 기준값 (바꾸면 README에도 적기!)
 const SCROLL_TOP_POINT = 300; // 이만큼 내려가면 맨 위로 버튼 등장
@@ -82,7 +83,38 @@ prefersDark.addEventListener('change', (event) => {
   renderTheme();
 });
 
-// ========== 5. 스크롤 애니메이션 ==========
+// ========== 5. Hero 타이핑 효과 ==========
+// 원문은 HTML에 그대로 두고 JS가 지웠다가 다시 채운다.
+// JS가 실행되지 않으면 문장이 처음부터 보이므로 내용이 사라지지 않는다.
+const TYPING_SPEED = 45; // 한 글자당 밀리초
+
+const startTyping = () => {
+  const text = heroIntro.textContent;
+  // 움직임을 줄여 달라고 설정한 사람에게는 효과 없이 바로 보여 준다
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  heroIntro.textContent = '';
+  heroIntro.classList.add('typing');
+  // 타이핑이 끝나기 전까지는 낭독기가 중간 상태를 읽지 않게 가려 둔다
+  heroIntro.setAttribute('aria-hidden', 'true');
+
+  let i = 0;
+  const tick = () => {
+    heroIntro.textContent = text.slice(0, i); // 상태(i) → 화면
+    i += 1;
+    if (i <= text.length) {
+      setTimeout(tick, TYPING_SPEED);
+    } else {
+      heroIntro.classList.remove('typing');
+      heroIntro.removeAttribute('aria-hidden'); // 다 찍히면 낭독기에 돌려준다
+    }
+  };
+  tick();
+};
+
+startTyping();
+
+// ========== 6. 스크롤 애니메이션 ==========
 const observer = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
     if (entry.isIntersecting) {
@@ -94,7 +126,7 @@ const observer = new IntersectionObserver((entries) => {
 
 revealSections.forEach((section) => observer.observe(section));
 
-// ========== 6. 폼 유효성 검사 ==========
+// ========== 7. 폼 유효성 검사 ==========
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 // 칸마다 검사 규칙: 문제가 있으면 에러 문구, 없으면 빈 문자열
@@ -132,7 +164,7 @@ form.addEventListener('submit', (event) => {
   form.reset();
 });
 
-// ========== 7. GitHub 프로젝트 불러오기 ==========
+// ========== 8. GitHub 프로젝트 불러오기 ==========
 // 상태 전환 경로는 이 한 갈래뿐이다.
 //   loading ─┬─ 응답 OK · 저장소 1개 이상 ─→ success
 //            ├─ 응답 OK · 저장소 0개      ─→ empty
