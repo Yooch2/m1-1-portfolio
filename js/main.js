@@ -19,7 +19,7 @@ const REVEAL_THRESHOLD = 0.2; // 구역이 20% 보이면 나타남
 const GITHUB_USER = 'Yooch2';
 // Formspree 주소를 넣으면 폼이 실제로 전송된다. 비워 두면 전송 없이 성공 문구만 보여 준다.
 // 발급: formspree.io 가입 → 새 폼 만들기 → 받은 주소를 그대로 붙여넣기
-const FORM_ENDPOINT = '';
+const FORM_ENDPOINT = 'https://formspree.io/f/xljnndyz';
 
 // ========== 1. 햄버거 메뉴 ==========
 const setMenu = (isOpen) => {
