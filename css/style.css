@@ -335,3 +335,37 @@ textarea { min-height: 150px; resize: vertical; }
 }
 
 .reveal.show { opacity: 1; transform: translateY(0); }
+
+/* ========== 10. 태블릿 (768px 이상) ========== */
+@media (min-width: 768px) {
+  .hamburger { display: none; }
+
+  .nav-menu {
+    display: flex;
+    position: static;
+    flex-direction: row;
+    gap: var(--space-l);
+    width: auto;
+    margin-left: auto;
+    margin-right: var(--space-l);
+    background: none;
+    box-shadow: none;
+  }
+
+  .nav-menu a { padding: 0; }
+  .hero h1 { font-size: 44px; }
+  .hero p { font-size: 18px; }
+  .about-content { flex-direction: row; align-items: flex-start; }
+}
+
+/* ========== 11. 데스크톱 (1024px 이상) ========== */
+@media (min-width: 1024px) {
+  .hero h1 { font-size: 56px; }
+  .section { padding: 96px var(--space-l); }
+}
+
+/* ========== 12. 모션 최소화 설정 존중 ========== */
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  .reveal { opacity: 1; transform: none; }
+}
