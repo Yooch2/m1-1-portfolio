@@ -26,7 +26,7 @@ https://yooch2.github.io/m1-1-portfolio/
 
 - HTML5 (시맨틱 태그, 폼 접근성)
 - CSS3 (커스텀 속성, Flexbox, Grid, 미디어 쿼리, 모바일 퍼스트)
-- JavaScript (ES6+, 화살표 함수, 구조분해 할당, 템플릿 리터럴, fetch, async/await, localStorage, IntersectionObserver)
+- JavaScript (ES6+, 화살표 함수, 구조분해 할당, 템플릿 리터럴, Set, fetch, async/await, localStorage, IntersectionObserver, matchMedia)
 - GitHub REST API, GitHub Pages
 
 ## 폴더 구조
@@ -61,13 +61,14 @@ m1-1-portfolio/
 | API | GitHub 저장소를 카드로 표시, 로딩 · 성공 · 에러 · 빈 상태 4가지 화면 |
 | 반응형 | 모바일 퍼스트로 작성하고 768px · 1024px에서 확장 |
 
-### 상태 → 렌더링 흐름 3가지
+### 상태 → 렌더링 흐름 4가지
 
 | 이벤트 | 상태 변경 | 화면 업데이트 | 거치는 함수 |
 |---|---|---|---|
 | 테마 버튼 `click` | `theme` 값 전환 + `localStorage.setItem` | `<html data-theme>` 변경 → CSS 변수 전체 교체 | `renderTheme()` |
 | 페이지 진입 / "다시 시도" `click` | `projectState.status` 변경 | Projects를 로딩 · 성공 · 에러 · 빈 상태 중 하나로 | `fetchProjects()` → `setProjectState()` → `renderProjects()` |
 | 폼 `input` / `submit` | 칸별 검증 결과 계산 | 칸 아래 에러 문구, 빨간 테두리, `aria-invalid` | `checkField()` |
+| 필터 버튼 `click` | `projectState.language` 변경 | 그 언어의 저장소만 남겨 다시 그림 | `setProjectState()` → `renderProjects()` |
 
 세 흐름 모두 **상태를 바꾸는 함수와 화면을 그리는 함수가 나뉘어 있고**, 상태를 바꾸면 그리는 함수가 곧바로 불립니다. 화면을 먼저 고치고 상태를 나중에 맞추는 코드는 없습니다.
 
@@ -125,7 +126,7 @@ Flexbox는 한 방향으로 늘어놓는 1차원 도구이고, Grid는 행과 �
 
 ## 동작 세부
 
-- **테마 복원 순서**: ① `localStorage.getItem('theme')`으로 값을 읽어 `theme`에 담고 ② 저장된 값이 없으면 `light`를 쓰고 ③ `renderTheme()`을 한 번 호출해 `<html>`에 `data-theme`을 붙입니다. 이 세 줄이 리스너를 등록하기 **전에** 실행되므로, 화면이 그려지는 시점에는 이미 저장된 테마가 적용돼 있습니다. 처음 방문한 사람의 기본값을 `light`로 둔 것은 운영체제 설정을 읽는 기능(`prefers-color-scheme`)이 미션의 보너스 항목이라 이번에는 넣지 않았기 때문입니다.
+- **테마 복원 순서**: ① `localStorage.getItem('theme')`으로 값을 읽어 `theme`에 담고 ② 저장된 값이 없으면 운영체제 설정(`prefers-color-scheme`)을 보고 ③ `renderTheme()`을 한 번 호출해 `<html>`에 `data-theme`을 붙입니다. 이 세 줄이 리스너를 등록하기 **전에** 실행되므로, 화면이 그려지는 시점에는 이미 테마가 적용돼 있습니다.
 - **스크롤 애니메이션 조건**: `.reveal` 구역이 화면에 20%(`threshold: 0.2`) 들어오면 `show`가 붙습니다. 한 번 나타난 구역은 `unobserve`로 감시를 끝내 다시 계산하지 않습니다.
 - **상태별 화면 차이**: 네 상태가 각각 다른 화면을 그립니다.
 
@@ -143,6 +144,38 @@ Flexbox는 한 방향으로 늘어놓는 1차원 도구이고, Grid는 행과 �
 - **에러를 눈으로만 알리지 않기**: 빨간 테두리와 문구는 보이는 사람에게만 전달됩니다. 그래서 입력 칸을 `aria-describedby`로 에러 문구와 묶고, 문구에 `role="alert"`를 달아 내용이 채워지는 순간 화면 낭독기가 읽도록 했습니다. 검사 결과에 따라 `aria-invalid`도 함께 바꿉니다. 제출 성공 문구에는 `role="status"`를 써서, 끼어들지 않고 차례가 오면 읽히게 했습니다.
 - **CSS 변수를 쓴 이유**: 색·글꼴·간격에 이름을 붙여 `:root`에 모으고, 다크 모드에서는 **바뀌는 값만** `[data-theme="dark"]`에 다시 적었습니다. 값을 쓰는 쪽은 `var()`만 참조하므로 색을 추가해도 JS를 고칠 일이 없습니다.
 - **글자 크기 기준**: 크기도 변수로 묶어 `--text-s`(14px) · `--text-m`(15px) · `--text-l`(18px) · `--text-xl`(20px) · `--text-2xl`(28px) · `--text-3xl`(32px)의 여섯 단계를 두고, Hero 제목만 화면이 넓어질 때 `--text-4xl`(44px) · `--text-5xl`(56px)로 커집니다. 단계를 정해 두면 비슷한데 미묘하게 다른 크기가 늘어나는 것을 막을 수 있어서, 파일 안에 숫자로 직접 쓴 `font-size`는 하나도 없습니다.
+
+## 보너스 구현
+
+미션의 선택 과제 네 가지를 모두 구현했습니다.
+
+### 언어별 프로젝트 필터
+
+Projects 위에 버튼을 두어 특정 언어의 저장소만 볼 수 있습니다. 버튼 목록은 코드에 적어 두지 않고 **불러온 저장소에서 언어를 뽑아 만듭니다**(`[...new Set(repos.map(...))]`). 저장소가 바뀌면 버튼도 따라 바뀌고, 언어가 없는 저장소는 `기타`로 묶입니다.
+
+클릭하면 `projectState.language`가 바뀌고 목록이 다시 그려집니다. 위의 네 번째 상태 흐름이 이것입니다. 버튼도 화면에 나중에 생기므로 `.filter-bar`에 **이벤트 위임**으로 걸었고, 지금 고른 버튼은 `aria-pressed`로 표시해 낭독기도 알 수 있게 했습니다.
+
+### Hero 타이핑 효과
+
+소개 문장이 한 글자씩 나타납니다. 글자는 `setTimeout`으로 45ms마다 하나씩 더해지고, 타이핑 중에만 커서가 깜빡입니다(`.typing::after`).
+
+문장을 **HTML에 그대로 둔 뒤 JS가 지웠다 다시 채우는** 방식이라, JS가 실행되지 않아도 내용이 사라지지 않습니다. 또 찍히는 중에는 `aria-hidden`을 걸어 화면 낭독기가 토막 난 문장을 읽지 않게 하고, 다 찍히면 해제합니다. **움직임을 줄여 달라고 설정한 사람**(`prefers-reduced-motion: reduce`)에게는 효과 없이 전체 문장을 바로 보여 줍니다.
+
+### 폼 실제 전송
+
+`main.js` 위쪽 `FORM_ENDPOINT`에 Formspree 주소를 넣으면 폼이 실제로 전송됩니다. `fetch`로 JSON을 POST할 뿐이라 외부 라이브러리를 쓰지 않습니다.
+
+- **주소를 비워 두면** 전송하지 않고 성공 문구만 보여 줍니다(기본값).
+- 보내는 동안 버튼을 잠그고 "보내는 중..."으로 바꿔 같은 내용이 두 번 가지 않게 합니다.
+- 실패하면 빨간 문구로 알리고 **입력한 내용을 지우지 않습니다.** 다시 쓰게 만들지 않기 위해서입니다.
+
+> 주소를 넣으려면 [formspree.io](https://formspree.io)에 가입해 폼을 만들고, 받은 주소를 `FORM_ENDPOINT`에 붙여넣으면 됩니다.
+
+### 시스템 다크 모드 감지
+
+처음 방문한 사람은 운영체제 설정을 따라갑니다(`matchMedia('(prefers-color-scheme: dark)')`). 기기가 다크 모드면 사이트도 다크로 시작합니다.
+
+한 번이라도 토글 버튼을 눌렀다면 그 선택이 `localStorage`에 남고, 그 뒤로는 **사용자가 고른 쪽이 우선**입니다. 운영체제 설정이 바뀌어도 저장된 선택이 없을 때만 따라 바뀝니다.
 
 ## 기준값
 
