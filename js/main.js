@@ -95,6 +95,7 @@ const checkField = (input) => {
   const group = input.closest('.form-group');
   group.querySelector('.error-message').textContent = errorText; // 화면 업데이트
   group.classList.toggle('invalid', errorText !== '');
+  input.setAttribute('aria-invalid', errorText !== '' ? 'true' : 'false'); // 낭독기에 알림
   return errorText === ''; // 통과하면 true
 };
 
