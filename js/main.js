@@ -56,7 +56,10 @@ scrollTopBtn.addEventListener('click', () => {
 });
 
 // ========== 4. 다크 모드 ==========
-let theme = localStorage.getItem('theme') || 'light'; // 상태
+// 저장된 선택이 있으면 그것을 쓰고, 없으면 운영체제 설정을 따른다.
+const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+const savedTheme = localStorage.getItem('theme');
+let theme = savedTheme || (prefersDark.matches ? 'dark' : 'light'); // 상태
 
 const renderTheme = () => {
   root.dataset.theme = theme; // <html data-theme="dark">
@@ -69,6 +72,14 @@ themeToggle.addEventListener('click', () => {
   theme = theme === 'dark' ? 'light' : 'dark'; // (1) 상태 바꾸기
   localStorage.setItem('theme', theme);        // (2) 저장하기
   renderTheme();                               // (3) 화면 다시 그리기
+});
+
+// 직접 고른 적이 없는 사람만 운영체제 설정 변화를 따라간다.
+// 한 번이라도 토글했다면 그 선택이 우선이다.
+prefersDark.addEventListener('change', (event) => {
+  if (localStorage.getItem('theme')) return;
+  theme = event.matches ? 'dark' : 'light';
+  renderTheme();
 });
 
 // ========== 5. 스크롤 애니메이션 ==========
