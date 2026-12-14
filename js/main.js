@@ -157,11 +157,12 @@ const renderProjects = () => {
 const fetchProjects = async () => {
   setProjectState({ status: 'loading' });
   try {
-    const url = `https://api.github.com/users/${GITHUB_USER}/repos?sort=updated`;
+    const url = `https://api.github.com/users/${GITHUB_USER}/repos?sort=pushed&per_page=100`;
     const response = await fetch(url);
     if (!response.ok) throw new Error(`요청 실패: ${response.status}`);
     const data = await response.json();
-    const repos = data.filter((repo) => !repo.fork); // 포크한 저장소 빼기
+    // 포크한 저장소와 보관 처리한 저장소는 뺀다
+    const repos = data.filter((repo) => !repo.fork && !repo.archived);
     setProjectState({ status: repos.length === 0 ? 'empty' : 'success', repos });
   } catch (error) {
     console.error(error);
