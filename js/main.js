@@ -3,7 +3,6 @@ const root = document.documentElement; // <html> 태그
 const header = document.querySelector('.header');
 const hamburger = document.querySelector('.hamburger');
 const navMenu = document.querySelector('.nav-menu');
-const navLinks = document.querySelectorAll('a[href^="#"]');
 const themeToggle = document.querySelector('.theme-toggle');
 const scrollTopBtn = document.querySelector('.scroll-top');
 const revealSections = document.querySelectorAll('.reveal');
@@ -18,23 +17,31 @@ const REVEAL_THRESHOLD = 0.2; // 구역이 20% 보이면 나타남
 const GITHUB_USER = 'Yooch2';
 
 // ========== 1. 햄버거 메뉴 ==========
-hamburger.addEventListener('click', () => {
-  const isOpen = navMenu.classList.toggle('active');
+const setMenu = (isOpen) => {
+  navMenu.classList.toggle('active', isOpen);
   hamburger.setAttribute('aria-expanded', String(isOpen));
   hamburger.setAttribute('aria-label', isOpen ? '메뉴 닫기' : '메뉴 열기');
+};
+const closeMenu = () => setMenu(false);
+
+hamburger.addEventListener('click', () => {
+  setMenu(!navMenu.classList.contains('active'));
 });
 
-// ========== 2. 부드러운 스크롤 ==========
-navLinks.forEach((link) => {
-  link.addEventListener('click', (event) => {
-    event.preventDefault(); // 순간이동하는 기본 동작 막기
-    const targetId = link.getAttribute('href'); // 예: '#about'
-    const target = document.querySelector(targetId);
-    target.scrollIntoView({ behavior: 'smooth' });
-    navMenu.classList.remove('active'); // 모바일 메뉴 닫기
-    hamburger.setAttribute('aria-expanded', 'false');
-    hamburger.setAttribute('aria-label', '메뉴 열기');
-  });
+// ========== 2. 부드러운 스크롤 (이벤트 위임) ==========
+// 링크마다 리스너를 달지 않고 document에 하나만 건다.
+// 앵커 링크가 늘어도 이 코드는 그대로 두면 된다.
+document.addEventListener('click', (event) => {
+  const link = event.target.closest('a[href^="#"]');
+  if (!link) return; // 앵커 링크가 아니면 아무것도 하지 않는다
+
+  event.preventDefault(); // 순간이동하는 기본 동작 막기
+  const targetId = link.getAttribute('href'); // 예: '#about'
+  const target = document.querySelector(targetId);
+  if (!target) return;
+
+  target.scrollIntoView({ behavior: 'smooth' });
+  closeMenu(); // 모바일 메뉴 닫기
 });
 
 // ========== 3. 스크롤에 따라 바뀌는 것들 ==========
