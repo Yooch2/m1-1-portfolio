@@ -58,3 +58,78 @@ section { scroll-margin-top: 64px; }
 
 .section h2 { font-size: 28px; margin-bottom: var(--space-m); }
 .section-desc { color: var(--color-sub); margin-bottom: var(--space-l); }
+
+/* ========== 3. 헤더 & 내비게이션 (Flexbox) ========== */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+.header.scrolled {
+  background-color: var(--color-header);
+  box-shadow: var(--shadow);
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  max-width: 1100px;
+  height: 64px;
+  margin: 0 auto;
+  padding: 0 var(--space-m);
+}
+
+.logo { font-size: 20px; font-weight: 700; }
+
+.nav-buttons { display: flex; align-items: center; gap: var(--space-s); }
+
+.theme-toggle {
+  padding: 4px 12px;
+  border: 1px solid var(--color-sub);
+  border-radius: 20px;
+  font-size: 14px;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.theme-toggle:hover {
+  background-color: var(--color-primary);
+  color: #ffffff;
+  border-color: var(--color-primary);
+}
+
+/* 모바일: 메뉴는 숨기고 햄버거 버튼을 보여 준다 */
+.nav-menu {
+  display: none;
+  position: absolute;
+  top: 64px;
+  left: 0;
+  width: 100%;
+  flex-direction: column;
+  background-color: var(--color-bg);
+  box-shadow: var(--shadow);
+}
+
+.nav-menu.active { display: flex; }
+
+.nav-menu a { display: block; padding: var(--space-m); transition: color 0.2s; }
+.nav-menu a:hover { color: var(--color-primary); }
+
+.hamburger {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px;
+}
+
+.hamburger span {
+  width: 24px;
+  height: 2px;
+  background-color: var(--color-text);
+  transition: background-color 0.3s;
+}
