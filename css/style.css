@@ -1,0 +1,60 @@
+/* ========== 1. 변수: 색, 글꼴, 간격 ========== */
+:root {
+  --color-bg: #ffffff;
+  --color-text: #222222;
+  --color-sub: #666666;
+  --color-primary: #3b6ef5;
+  --color-card: #f4f5f7;
+  --color-header: rgba(255, 255, 255, 0.95);
+  --color-error: #e53935;
+  --color-success: #2e9d4f;
+  --font-main: 'Pretendard', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif;
+  --space-s: 8px;
+  --space-m: 16px;
+  --space-l: 32px;
+  --space-xl: 64px;
+  --radius: 12px;
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* 다크 모드일 때 바뀌는 값만 다시 적기 */
+[data-theme="dark"] {
+  --color-bg: #121212;
+  --color-text: #eeeeee;
+  --color-sub: #aaaaaa;
+  --color-primary: #7c9dff;
+  --color-card: #1f1f1f;
+  --color-header: rgba(18, 18, 18, 0.95);
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+/* ========== 2. 기본 스타일 ========== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+img { max-width: 100%; display: block; }
+ul { list-style: none; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+
+section { scroll-margin-top: 64px; }
+
+.section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-m);
+}
+
+.section h2 { font-size: 28px; margin-bottom: var(--space-m); }
+.section-desc { color: var(--color-sub); margin-bottom: var(--space-l); }
