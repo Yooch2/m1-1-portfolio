@@ -236,6 +236,32 @@ section { scroll-margin-top: 64px; }
 }
 
 /* ========== 6. Projects (Grid) ========== */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+  margin-bottom: var(--space-l);
+}
+
+.filter-btn {
+  padding: 6px 14px;
+  font-size: var(--text-s);
+  color: var(--color-sub);
+  background-color: var(--color-card);
+  border-radius: 20px;
+  transition: background-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+.filter-btn:hover {
+  color: var(--color-primary);
+  transform: translateY(-2px);
+}
+
+.filter-btn.active {
+  color: #ffffff;
+  background-color: var(--color-primary);
+}
+
 .project-list {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));

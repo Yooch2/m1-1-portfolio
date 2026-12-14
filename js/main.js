@@ -10,6 +10,7 @@ const form = document.querySelector('.contact-form');
 const successMessage = document.querySelector('.success-message');
 const projectList = document.querySelector('.project-list');
 const heroIntro = document.querySelector('.hero-intro');
+const filterBar = document.querySelector('.filter-bar');
 
 // 기준값 (바꾸면 README에도 적기!)
 const SCROLL_TOP_POINT = 300; // 이만큼 내려가면 맨 위로 버튼 등장
@@ -170,7 +171,7 @@ form.addEventListener('submit', (event) => {
 //            ├─ 응답 OK · 저장소 0개      ─→ empty
 //            └─ 네트워크 실패 또는 !ok    ─→ error ─(다시 시도)─→ loading
 // 상태를 바꾸는 길은 setProjectState() 하나이고, 그 함수가 곧바로 화면을 다시 그린다.
-let projectState = { status: 'loading', repos: [] }; // 상태
+let projectState = { status: 'loading', repos: [], language: 'all' }; // 상태
 
 const setProjectState = (newState) => {
   projectState = { ...projectState, ...newState }; // 상태 바꾸고
@@ -189,8 +190,35 @@ const createCard = ({ name, description, language, html_url, stargazers_count })
   </article>
 `;
 
+// 불러온 저장소에서 언어 목록을 뽑아 버튼을 만든다.
+// 저장소가 바뀌면 버튼도 따라 바뀌므로 언어를 코드에 적어 두지 않는다.
+const renderFilters = () => {
+  const { status, repos, language } = projectState;
+  if (status !== 'success') {
+    filterBar.innerHTML = '';
+    return;
+  }
+  const languages = [...new Set(repos.map((repo) => repo.language ?? '기타'))].sort();
+  filterBar.innerHTML = ['all', ...languages]
+    .map((lang) => `
+      <button type="button" class="filter-btn${lang === language ? ' active' : ''}"
+              data-lang="${lang}" aria-pressed="${lang === language}">
+        ${lang === 'all' ? '전체' : lang}
+      </button>`)
+    .join('');
+};
+
+// 지금 필터에 맞는 저장소만 고른다
+const getVisibleRepos = () => {
+  const { repos, language } = projectState;
+  if (language === 'all') return repos;
+  return repos.filter((repo) => (repo.language ?? '기타') === language);
+};
+
 const renderProjects = () => {
-  const { status, repos } = projectState;
+  const { status } = projectState;
+  const repos = getVisibleRepos();
+  renderFilters();
   if (status === 'loading') {
     projectList.innerHTML = `
       <div class="status">
@@ -233,6 +261,14 @@ projectList.addEventListener('click', (event) => {
   if (event.target.classList.contains('retry-btn')) {
     fetchProjects();
   }
+});
+
+// 필터 버튼도 나중에 생기므로 부모에 위임한다.
+// 클릭 → language 상태 변경 → 목록 다시 그리기 (네 번째 상태 흐름)
+filterBar.addEventListener('click', (event) => {
+  const button = event.target.closest('.filter-btn');
+  if (!button) return;
+  setProjectState({ language: button.dataset.lang });
 });
 
 fetchProjects();
