@@ -9,6 +9,15 @@
   --color-error: #e53935;
   --color-success: #2e9d4f;
   --font-main: 'Pretendard', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif;
+  /* 타이포 스케일: 작은 쪽부터 한 단계씩 키운다 */
+  --text-s: 14px;    /* 보조 문구, 에러 문구 */
+  --text-m: 15px;    /* 카드 본문 */
+  --text-l: 18px;    /* 카드 제목 */
+  --text-xl: 20px;   /* 로고, 아이콘 버튼 */
+  --text-2xl: 28px;  /* 구역 제목 h2 */
+  --text-3xl: 32px;  /* Hero h1 (모바일) */
+  --text-4xl: 44px;  /* Hero h1 (태블릿) */
+  --text-5xl: 56px;  /* Hero h1 (데스크톱) */
   --space-s: 8px;
   --space-m: 16px;
   --space-l: 32px;
@@ -56,7 +65,7 @@ section { scroll-margin-top: 64px; }
   padding: var(--space-xl) var(--space-m);
 }
 
-.section h2 { font-size: 28px; margin-bottom: var(--space-m); }
+.section h2 { font-size: var(--text-2xl); margin-bottom: var(--space-m); }
 .section-desc { color: var(--color-sub); margin-bottom: var(--space-l); }
 
 /* ========== 3. 헤더 & 내비게이션 (Flexbox) ========== */
@@ -85,7 +94,7 @@ section { scroll-margin-top: 64px; }
   padding: 0 var(--space-m);
 }
 
-.logo { font-size: 20px; font-weight: 700; }
+.logo { font-size: var(--text-xl); font-weight: 700; }
 
 .nav-buttons { display: flex; align-items: center; gap: var(--space-s); }
 
@@ -93,7 +102,7 @@ section { scroll-margin-top: 64px; }
   padding: 4px 12px;
   border: 1px solid var(--color-sub);
   border-radius: 20px;
-  font-size: 14px;
+  font-size: var(--text-s);
   transition: background-color 0.2s, color 0.2s;
 }
 
@@ -147,7 +156,7 @@ section { scroll-margin-top: 64px; }
   gap: var(--space-m);
 }
 
-.hero h1 { font-size: 32px; line-height: 1.3; }
+.hero h1 { font-size: var(--text-3xl); line-height: 1.3; }
 .hero p { color: var(--color-sub); }
 
 .btn {
@@ -228,11 +237,11 @@ section { scroll-margin-top: 64px; }
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
 }
 
-.card h3 { font-size: 18px; word-break: break-all; }
-.card p { color: var(--color-sub); font-size: 15px; }
+.card h3 { font-size: var(--text-l); word-break: break-all; }
+.card p { color: var(--color-sub); font-size: var(--text-m); }
 .card-meta { display: flex; align-items: center; gap: var(--space-m); }
-.card-lang { font-size: 14px; color: var(--color-primary); }
-.card-stars { font-size: 14px; color: var(--color-sub); }
+.card-lang { font-size: var(--text-s); color: var(--color-primary); }
+.card-stars { font-size: var(--text-s); color: var(--color-sub); }
 .card a { margin-top: auto; color: var(--color-primary); }
 .card a:hover { text-decoration: underline; }
 
@@ -291,7 +300,7 @@ textarea { min-height: 150px; resize: vertical; }
 .form-group.invalid input,
 .form-group.invalid textarea { border-color: var(--color-error); }
 
-.error-message { min-height: 20px; font-size: 14px; color: var(--color-error); }
+.error-message { min-height: 20px; font-size: var(--text-s); color: var(--color-error); }
 .success-message { font-weight: 700; color: var(--color-success); }
 
 /* ========== 8. Footer & 맨 위로 버튼 ========== */
@@ -317,7 +326,7 @@ textarea { min-height: 150px; resize: vertical; }
   border-radius: 50%;
   background-color: var(--color-primary);
   color: #ffffff;
-  font-size: 20px;
+  font-size: var(--text-xl);
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.3s, visibility 0.3s, transform 0.2s;
@@ -353,14 +362,14 @@ textarea { min-height: 150px; resize: vertical; }
   }
 
   .nav-menu a { padding: 0; }
-  .hero h1 { font-size: 44px; }
-  .hero p { font-size: 18px; }
+  .hero h1 { font-size: var(--text-4xl); }
+  .hero p { font-size: var(--text-l); }
   .about-content { flex-direction: row; align-items: flex-start; }
 }
 
 /* ========== 11. 데스크톱 (1024px 이상) ========== */
 @media (min-width: 1024px) {
-  .hero h1 { font-size: 56px; }
+  .hero h1 { font-size: var(--text-5xl); }
   .section { padding: 96px var(--space-l); }
 }
 
