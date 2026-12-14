@@ -122,6 +122,11 @@ form.addEventListener('submit', (event) => {
 });
 
 // ========== 7. GitHub 프로젝트 불러오기 ==========
+// 상태 전환 경로는 이 한 갈래뿐이다.
+//   loading ─┬─ 응답 OK · 저장소 1개 이상 ─→ success
+//            ├─ 응답 OK · 저장소 0개      ─→ empty
+//            └─ 네트워크 실패 또는 !ok    ─→ error ─(다시 시도)─→ loading
+// 상태를 바꾸는 길은 setProjectState() 하나이고, 그 함수가 곧바로 화면을 다시 그린다.
 let projectState = { status: 'loading', repos: [] }; // 상태
 
 const setProjectState = (newState) => {
@@ -163,8 +168,10 @@ const renderProjects = () => {
 };
 
 const fetchProjects = async () => {
-  setProjectState({ status: 'loading' });
+  setProjectState({ status: 'loading' }); // ① 먼저 로딩 화면
   try {
+    // ② 요청 → ③ 상태 코드 확인 → ④ JSON 변환 → ⑤ 거르기 → ⑥ success 또는 empty
+    //    ③에서 던진 에러와 네트워크 실패가 모두 아래 catch로 모인다
     const url = `https://api.github.com/users/${GITHUB_USER}/repos?sort=pushed&per_page=100`;
     const response = await fetch(url);
     if (!response.ok) throw new Error(`요청 실패: ${response.status}`);
