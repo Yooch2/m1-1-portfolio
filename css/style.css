@@ -349,6 +349,9 @@ textarea { min-height: 150px; resize: vertical; }
 
 .error-message { min-height: 20px; font-size: var(--text-s); color: var(--color-error); }
 .success-message { font-weight: 700; color: var(--color-success); }
+.success-message.failed { color: var(--color-error); }
+
+.contact-form .btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
 
 /* ========== 8. Footer & 맨 위로 버튼 ========== */
 .footer {

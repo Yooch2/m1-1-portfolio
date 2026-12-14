@@ -17,6 +17,9 @@ const SCROLL_TOP_POINT = 300; // 이만큼 내려가면 맨 위로 버튼 등장
 const NAV_CHANGE_POINT = 60;  // 이만큼 내려가면 헤더 배경 등장
 const REVEAL_THRESHOLD = 0.2; // 구역이 20% 보이면 나타남
 const GITHUB_USER = 'Yooch2';
+// Formspree 주소를 넣으면 폼이 실제로 전송된다. 비워 두면 전송 없이 성공 문구만 보여 준다.
+// 발급: formspree.io 가입 → 새 폼 만들기 → 받은 주소를 그대로 붙여넣기
+const FORM_ENDPOINT = '';
 
 // ========== 1. 햄버거 메뉴 ==========
 const setMenu = (isOpen) => {
@@ -156,13 +159,49 @@ form.addEventListener('input', (event) => {
   successMessage.textContent = '';
 });
 
-form.addEventListener('submit', (event) => {
+const submitButton = form.querySelector('button[type="submit"]');
+
+form.addEventListener('submit', async (event) => {
   event.preventDefault(); // 새로고침 막기
   const { name, email, message } = form.elements;
   const results = [name, email, message].map(checkField);
   if (!results.every((ok) => ok)) return; // 하나라도 실패면 멈춤
-  successMessage.textContent = `${name.value}님, 메시지가 잘 전송되었습니다!`;
-  form.reset();
+
+  // 주소를 적어 두지 않았으면 전송하지 않고 성공 문구만 보여 준다
+  if (!FORM_ENDPOINT) {
+    successMessage.textContent = `${name.value}님, 메시지가 잘 전송되었습니다!`;
+    form.reset();
+    return;
+  }
+
+  // 보내는 동안 버튼을 잠가 같은 내용이 두 번 가지 않게 한다
+  submitButton.disabled = true;
+  submitButton.textContent = '보내는 중...';
+  successMessage.textContent = '';
+
+  try {
+    const response = await fetch(FORM_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        name: name.value,
+        email: email.value,
+        message: message.value,
+      }),
+    });
+    if (!response.ok) throw new Error(`전송 실패: ${response.status}`);
+
+    successMessage.classList.remove('failed');
+    successMessage.textContent = `${name.value}님, 메시지가 잘 전송되었습니다!`;
+    form.reset();
+  } catch (error) {
+    console.error(error);
+    successMessage.classList.add('failed');
+    successMessage.textContent = '메시지를 보내지 못했습니다. 잠시 후 다시 시도해 주세요.';
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = '보내기';
+  }
 });
 
 // ========== 8. GitHub 프로젝트 불러오기 ==========
