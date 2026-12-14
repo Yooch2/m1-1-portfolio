@@ -75,3 +75,40 @@ const observer = new IntersectionObserver((entries) => {
 }, { threshold: REVEAL_THRESHOLD });
 
 revealSections.forEach((section) => observer.observe(section));
+
+// ========== 6. 폼 유효성 검사 ==========
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+// 칸마다 검사 규칙: 문제가 있으면 에러 문구, 없으면 빈 문자열
+const rules = {
+  name: (value) => (value.trim() === '' ? '이름을 입력해 주세요.' : ''),
+  email: (value) => {
+    if (value.trim() === '') return '이메일을 입력해 주세요.';
+    if (!EMAIL_PATTERN.test(value)) return '이메일 형식이 맞지 않습니다. 예) hello@example.com';
+    return '';
+  },
+  message: (value) => (value.trim() === '' ? '메시지를 입력해 주세요.' : ''),
+};
+
+const checkField = (input) => {
+  const errorText = rules[input.name](input.value); // 상태 계산
+  const group = input.closest('.form-group');
+  group.querySelector('.error-message').textContent = errorText; // 화면 업데이트
+  group.classList.toggle('invalid', errorText !== '');
+  return errorText === ''; // 통과하면 true
+};
+
+// 입력할 때마다 그 칸만 다시 검사
+form.addEventListener('input', (event) => {
+  checkField(event.target);
+  successMessage.textContent = '';
+});
+
+form.addEventListener('submit', (event) => {
+  event.preventDefault(); // 새로고침 막기
+  const { name, email, message } = form.elements;
+  const results = [name, email, message].map(checkField);
+  if (!results.every((ok) => ok)) return; // 하나라도 실패면 멈춤
+  successMessage.textContent = `${name.value}님, 메시지가 잘 전송되었습니다!`;
+  form.reset();
+});
