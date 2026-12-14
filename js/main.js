@@ -63,3 +63,15 @@ themeToggle.addEventListener('click', () => {
   localStorage.setItem('theme', theme);        // (2) 저장하기
   renderTheme();                               // (3) 화면 다시 그리기
 });
+
+// ========== 5. 스크롤 애니메이션 ==========
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('show');
+      observer.unobserve(entry.target); // 한 번 나타나면 감시 끝
+    }
+  });
+}, { threshold: REVEAL_THRESHOLD });
+
+revealSections.forEach((section) => observer.observe(section));
