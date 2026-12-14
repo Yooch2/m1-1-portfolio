@@ -36,3 +36,14 @@ navLinks.forEach((link) => {
     hamburger.setAttribute('aria-label', '메뉴 열기');
   });
 });
+
+// ========== 3. 스크롤에 따라 바뀌는 것들 ==========
+window.addEventListener('scroll', () => {
+  const y = window.scrollY; // 지금 얼마나 내려왔는지(px)
+  scrollTopBtn.classList.toggle('show', y > SCROLL_TOP_POINT);
+  header.classList.toggle('scrolled', y > NAV_CHANGE_POINT);
+});
+
+scrollTopBtn.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
