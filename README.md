@@ -287,6 +287,20 @@ Projects 위에 버튼을 두어 특정 언어의 저장소만 볼 수 있습니
 ### 다크 모드
 ![다크 모드 화면](images/screenshot-dark.png)
 
+### API 네 가지 상태
+
+| 로딩 | 성공 |
+|---|---|
+| ![로딩 상태](images/state-loading.png) | ![성공 상태](images/state-success.png) |
+| 스피너와 "프로젝트를 불러오는 중입니다..." | 저장소마다 카드 하나 |
+
+| 에러 | 빈 상태 |
+|---|---|
+| ![에러 상태](images/state-error.png) | ![빈 상태](images/state-empty.png) |
+| 안내 문구와 **다시 시도** 버튼 | "표시할 프로젝트가 없습니다." |
+
+네 화면 모두 `status` 값 하나로 갈립니다([상태별 화면 차이](#상태별-화면-차이)). 에러와 빈 상태는 로컬에서 `fetch`가 각각 실패하거나 빈 배열을 돌려주도록 만들어 재현했고, 저장소 코드는 바꾸지 않았습니다. 배포된 사이트에서는 개발자 도구 Network 탭을 **Offline**으로 바꾸고 **다시 시도**를 누르면 같은 화면을 볼 수 있습니다.
+
 ### Projects — GitHub API 연동과 언어별 필터
 ![프로젝트 목록 화면](images/screenshot-projects.png)
 
