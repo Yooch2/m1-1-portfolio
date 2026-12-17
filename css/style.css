@@ -223,7 +223,7 @@ section { scroll-margin-top: 72px; }
 .hero h1 {
   font-size: var(--text-3xl);
   font-weight: 800;
-  line-height: 1.05;
+  line-height: 1.22;
   letter-spacing: -0.035em;
 }
 
